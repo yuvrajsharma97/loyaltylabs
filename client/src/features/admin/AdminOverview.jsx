@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../shared/hooks/useAuth';
+import Icon from '../../shared/components/Icon';
+import IconButton from '../../shared/components/IconButton';
 import * as adminApi from '../../api/admin';
 import KpiTile from '../../shared/components/KpiTile';
 import LoadingSpinner from '../../shared/components/LoadingSpinner';
 
 const AdminOverview = () => {
   const [metrics, setMetrics] = useState(null);
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/admin/login');
+  };
 
   useEffect(() => {
     adminApi.getMetrics().then(setMetrics);
@@ -16,7 +27,13 @@ const AdminOverview = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
-      <h1 className="text-page-title text-text-primary">Platform stats</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-page-title text-text-primary">Platform stats</h1>
+        {/* Mobile only - the rail footer has log out at desktop widths. */}
+        <IconButton label="Log out" onClick={handleLogout} className="rail:hidden">
+          <Icon name="logout" />
+        </IconButton>
+      </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 rail:grid-cols-4">
         <KpiTile label="Total stores" value={metrics.totalStores} />

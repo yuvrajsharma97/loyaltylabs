@@ -2,7 +2,6 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import AppShell from '../../shared/components/AppShell';
 import { useAuth } from '../../shared/hooks/useAuth';
 import Icon from '../../shared/components/Icon';
-import IconButton from '../../shared/components/IconButton';
 
 const NAV_ITEMS = [
   { to: '/admin/stats', icon: 'bar_chart', label: 'Stats' },
@@ -25,11 +24,6 @@ const AdminShell = () => {
   return (
     <AppShell
       navItems={NAV_ITEMS}
-      headerAction={
-        <IconButton label="Log out" onClick={handleLogout}>
-          <Icon name="logout" />
-        </IconButton>
-      }
       railFooter={
         <div className="flex items-center justify-between gap-2 rounded-card border border-border bg-canvas p-3">
           <span className="text-body-sm text-text-secondary">Super admin</span>

@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import Icon from './Icon';
 
 const MobileNavItem = ({ to, icon, label, badgeCount }) => (
@@ -50,16 +50,14 @@ const RailNavItem = ({ to, icon, label, badgeCount }) => (
 // One shell per role - bottom nav under 960px, a left side rail at/above it.
 // Nav is always visible; no route ever renders outside this shell, so there
 // is nothing to hide it (Till Mode included).
-// headerAction renders on the right of the mobile header only - the rail
-// footer covers the same job (e.g. log out) at desktop widths.
+// There is no mobile top bar: each page shows its own title, and log out lives
+// in the page content on mobile (Settings > Account, admin Stats) and in the
+// rail footer at desktop widths.
 //
 // The shell is locked to the viewport (100dvh) and <main> is the scroll
 // container, so a page can size itself with h-full and give long lists their
 // own inner scroll area (see ScrollPanel) while headers/filters stay put.
-const AppShell = ({ navItems, railFooter, headerAction, children }) => {
-  const location = useLocation();
-  const activeItem = navItems.find((item) => location.pathname.startsWith(item.to));
-
+const AppShell = ({ navItems, railFooter, children }) => {
   return (
     <div className="h-[100dvh] rail:flex">
       <aside className="hidden rail:flex rail:w-[236px] rail:flex-none rail:flex-col rail:overflow-y-auto rail:border-r rail:border-border rail:bg-surface">
@@ -78,11 +76,6 @@ const AppShell = ({ navItems, railFooter, headerAction, children }) => {
       </aside>
 
       <div className="flex h-full min-w-0 flex-1 flex-col">
-        <header className="glass-chrome z-20 flex min-h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4 py-1.5 rail:hidden">
-          <span className="text-section text-text-primary">{activeItem?.label}</span>
-          {headerAction}
-        </header>
-
         {/* Bottom padding clears the fixed mobile nav bar. */}
         <main className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-24 rail:pb-0">{children}</main>
 

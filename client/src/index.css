@@ -200,7 +200,31 @@ button:disabled {
   }
 }
 
+/* Icons are font ligatures in a self-hosted, subset font (public/fonts,
+   built by `npm run icons`) that index.html preloads. Each icon sits in a
+   fixed 1em box so a name can never spill into the layout as text. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  src: url('/fonts/material-symbols.woff2') format('woff2');
+}
 .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
